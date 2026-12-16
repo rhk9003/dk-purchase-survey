@@ -22,7 +22,7 @@
   function boughtAir(a) { return ["是主要原因", "有加分", "沒有影響"].indexOf(a.air_effect) !== -1; }
 
   window.DK_SURVEY = {
-    version: "2026-12-16.2",
+    version: "2026-12-16.3",
     // 網址 ?ch= 可以先幫客人選好通路，例如 ?ch=store
     channelCodes: { store: "DK 門市", counter: "百貨專櫃", web: "DK 官網或 APP", shopee: "蝦皮", momo: "MOMO" },
 
@@ -99,6 +99,9 @@
       // ── 最後幾題 ──
       { id: "again", section: "last", type: "scale", min: 0, max: 10, title: "下次買鞋，您有多大意願再選 DK？",
         low: "0 不會", high: "10 一定會" },
+
+      { id: "age", section: "last", type: "single", title: "您的年齡層是？",
+        options: ["未滿 20 歲", "20～29 歲", "30～39 歲", "40～49 歲", "50～59 歲", "60 歲以上"] },
 
       { id: "advice", section: "last", type: "text", optional: true, maxLength: 500, title: "有什麼建議想告訴我們嗎？", hint: "選填" },
 
