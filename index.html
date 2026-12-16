@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#8B2332">
+  <title>DK 購後問卷｜填完送襪子兌換券</title>
+  <meta name="description" content="新鞋買了，記得拿出來穿。花 2 分鐘告訴我們合不合腳，送您襪子兌換券。">
+  <meta property="og:title" content="DK 購後問卷｜填完送襪子兌換券">
+  <meta property="og:description" content="新鞋買了，記得拿出來穿。花 2 分鐘告訴我們合不合腳，送您襪子兌換券。">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar"><span class="brand">DK 高博士</span><span class="topbar-note">購後問卷</span></header>
+  <p class="preview-bar" id="preview-bar" hidden>預覽模式：可以試填，不會儲存資料，兌換券是範例。</p>
+
+  <main class="shell">
+    <noscript><p class="notice">請開啟瀏覽器的 JavaScript 才能填寫問卷。</p></noscript>
+
+    <!-- 開頭 -->
+    <section id="screen-intro" hidden>
+      <div class="hero">
+        <h1 tabindex="-1">新鞋買了，<br>記得拿出來穿</h1>
+        <p>穿出門走幾天，<br>再花 2 分鐘告訴我們合不合腳。</p>
+        <div class="gift" id="gift-line">
+          <svg class="sock" viewBox="0 0 64 64" aria-hidden="true"><use href="#sock"/></svg>
+          <p><strong>填完送襪子兌換券</strong><span><span id="gift-sizes"></span>數量有限，送完為止</span></p>
+        </div>
+      </div>
+      <button type="button" class="btn-primary" id="start">開始填寫</button>
+      <button type="button" class="btn-secondary" id="open-mine" hidden>查看我的襪子兌換券</button>
+      <p class="safe">這是 DK 的購後問卷，不會請您付款，也不會問信用卡、密碼或驗證碼。</p>
+    </section>
+
+    <!-- 問卷已結束 -->
+    <section id="screen-closed" hidden>
+      <div class="hero"><h1 tabindex="-1">問卷已經結束</h1><p>謝謝您的支持。新鞋記得常拿出來穿！</p></div>
+    </section>
+
+    <!-- 題目 -->
+    <form id="screen-form" novalidate hidden>
+      <div class="progress">
+        <p id="progress-text"></p>
+        <div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
+      </div>
+      <div id="sections"></div>
+
+      <fieldset class="claim" id="claim" hidden>
+        <legend>選一雙襪子</legend>
+        <p>選好尺寸再送出，就會跳出兌換券。</p>
+        <div class="sizes" id="sizes"></div>
+        <p class="q-error" id="size-error" role="alert"></p>
+      </fieldset>
+      <label class="hp" aria-hidden="true">請勿填寫<input id="website" type="text" tabindex="-1" autocomplete="off"></label>
+
+      <p class="status" id="submit-status" role="status" tabindex="-1"></p>
+      <div class="actions">
+        <button type="button" class="btn-secondary" id="back">上一步</button>
+        <button type="submit" class="btn-primary" id="next">下一步</button>
+      </div>
+    </form>
+
+    <!-- 完成／兌換券 -->
+    <section id="screen-done" hidden>
+      <h1 tabindex="-1" id="done-title">謝謝您的填寫</h1>
+
+      <article class="ticket" id="ticket" hidden>
+        <div class="ticket-main">
+          <svg class="sock" viewBox="0 0 64 64" aria-hidden="true"><use href="#sock"/></svg>
+          <p class="ticket-name">DK 襪子兌換券</p>
+          <p class="ticket-size"><strong id="t-size"></strong> 號</p>
+        </div>
+        <div class="ticket-stub">
+          <a class="btn-primary" id="coupon-link" target="_blank" rel="noopener" hidden></a>
+          <p class="ticket-code" id="coupon-code" hidden></p>
+          <button type="button" class="btn-primary" id="coupon-copy" hidden>複製優惠碼</button>
+          <p class="note">數量有限，送完為止。<br>使用方式和期限以優惠券頁面為準。</p>
+          <p class="status" id="ticket-status" role="status"></p>
+        </div>
+      </article>
+
+      <div class="closing">
+        <h2>記得常穿您的新鞋</h2>
+        <p>別讓它一直待在鞋櫃裡，上班、散步、買菜都可以穿出門。</p>
+        <h2>空氣鞋的四個特色</h2>
+        <ul class="features">
+          <li><b>D</b>減壓緩震</li><li><b>K</b>循環透氣</li><li><b>E</b>回彈助推</li><li><b>C</b>排水止滑</li>
+        </ul>
+        <a class="btn-secondary" id="video-link" target="_blank" rel="noopener" hidden>看空氣鞋影片</a>
+        <a class="btn-secondary" id="air-link" target="_blank" rel="noopener">認識 DK 空氣鞋</a>
+      </div>
+    </section>
+  </main>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="sock" viewBox="0 0 64 64">
+      <path d="M22 6h20v27c0 3 1 5 3 7l7 7c4 4 4 9 1 12s-8 3-12 0L26 48c-3-3-4-6-4-10z" fill="var(--sock,#fff)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M22 15h20M22 21h20" stroke="currentColor" stroke-width="3"/>
+      <path d="M42 34c-6 0-10 4-10 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <script src="config.js"></script>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
