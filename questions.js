@@ -39,7 +39,7 @@
         options: ["DK 門市", "百貨專櫃", "DK 官網或 APP", "蝦皮", "MOMO", "其他通路"] },
 
       { id: "source", section: "buy", type: "multi", title: "您是從哪裡知道這雙鞋的？", hint: "可複選",
-        options: ["經過門市或專櫃看到", "FB／IG 廣告", "LINE 官方帳號", "APP 推播", "Google 搜尋", "逛官網或購物平台看到", "親友推薦", "本來就穿 DK", "其他"] },
+        options: ["經過門市或專櫃看到", "門市傳來的簡訊", "FB／IG 廣告", "LINE 官方帳號", "APP 推播", "Google 搜尋", "逛官網或購物平台看到", "親友推薦", "本來就穿 DK", "其他"] },
 
       { id: "reason", section: "buy", type: "multi", max: 2, title: "選這雙鞋的主要原因是？", hint: "最多選 2 項",
         options: ["穿起來舒適", "款式好看", "優惠活動或折價券", { text: "電商限定色", when: online }, "信任 DK 品牌", "鞋款的特殊功能", "親友推薦"] },
