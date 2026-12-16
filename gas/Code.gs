@@ -30,7 +30,8 @@ var QUESTIONS = [
   ['air_effect', '空氣鞋對購買的影響'],
   ['air_felt', '穿著感受'],
   ['again', '再購意願(0-10)'],
-  ['advice', '建議']
+  ['advice', '建議'],
+  ['staff_note', '給門市人員的話']
 ];
 var HEADERS = ['回覆編號', '填寫時間', '發送來源']
   .concat(QUESTIONS.map(function (q) { return q[1]; }), ['襪子尺寸', '題目版本']);
