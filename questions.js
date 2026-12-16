@@ -22,7 +22,7 @@
   function boughtAir(a) { return ["是主要原因", "有加分", "沒有影響"].indexOf(a.air_effect) !== -1; }
 
   window.DK_SURVEY = {
-    version: "2026-12-16",
+    version: "2026-12-16.2",
     // 網址 ?ch= 可以先幫客人選好通路，例如 ?ch=store
     channelCodes: { store: "DK 門市", counter: "百貨專櫃", web: "DK 官網或 APP", shopee: "蝦皮", momo: "MOMO" },
 
@@ -30,7 +30,7 @@
       { id: "buy", title: "這次的購買" },
       { id: "wear", title: "穿起來的感覺", note: "如果買了不只一雙，請以最近買的那雙回答。" },
       { id: "air", title: "DK 空氣鞋" },
-      { id: "last", title: "最後兩題" }
+      { id: "last", title: "最後幾題" }
     ],
 
     questions: [
@@ -96,11 +96,14 @@
         showIf: function (a) { return heard(a) && boughtAir(a) && worn(a); },
         options: ["減壓緩震，久走不累", "鞋內透氣不悶熱", "走路有回彈、比較省力", "雨天止滑", { text: "沒有特別感覺", only: true }] },
 
-      // ── 最後兩題 ──
+      // ── 最後幾題 ──
       { id: "again", section: "last", type: "scale", min: 0, max: 10, title: "下次買鞋，您有多大意願再選 DK？",
         low: "0 不會", high: "10 一定會" },
 
-      { id: "advice", section: "last", type: "text", optional: true, maxLength: 500, title: "有什麼建議想告訴我們嗎？", hint: "選填" }
+      { id: "advice", section: "last", type: "text", optional: true, maxLength: 500, title: "有什麼建議想告訴我們嗎？", hint: "選填" },
+
+      { id: "staff_note", section: "last", type: "text", optional: true, maxLength: 500, showIf: counter,
+        title: "有什麼話想對門市銷售人員說嗎？", hint: "選填，可寫下門市和人員名字" }
     ]
   };
 }());
